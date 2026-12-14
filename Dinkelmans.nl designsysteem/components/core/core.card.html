@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x250" name="Knoppen, badges & tags" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../components/dk-loader.js"></script>
+</head><body style="padding:24px;background:var(--bg-page)"><div id="root"></div>
+<script type="text/babel">
+const DK = window.DK;
+const { Button, IconButton, Badge, Tag } = DK;
+const Row = (p) => <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>{p.children}</div>;
+ReactDOM.createRoot(document.getElementById("root")).render(<div style={{display:"grid",gap:18}}>
+  <Row><Button icon="plus">Link toevoegen</Button><Button variant="secondary">Annuleer</Button><Button variant="soft">Zacht</Button><Button variant="ghost" iconRight="arrow-right">Bekijk alles</Button><Button variant="danger">Verwijder</Button></Row>
+  <Row><Button size="sm">Klein</Button><Button size="lg">Groot</Button><Button disabled>Uit</Button><IconButton icon="bell" label="Meldingen"/><IconButton icon="gear-six" label="Instellingen" variant="secondary"/><IconButton icon="plus" label="Nieuw" variant="primary"/></Row>
+  <Row><Badge>Neutraal</Badge><Badge tone="brand">Nieuw</Badge><Badge tone="solid">3</Badge><Badge tone="success" dot>Actief</Badge><Badge tone="warning" dot>Bijna</Badge><Badge tone="danger" dot>Verlopen</Badge><Badge tone="info">Info</Badge></Row>
+  <Row><Tag icon="house">Thuis</Tag><Tag icon="briefcase">Werk</Tag><Tag onRemove={()=>{}}>Geld</Tag></Row>
+</div>);
+</script></body></html>

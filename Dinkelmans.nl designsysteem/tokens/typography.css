@@ -1,0 +1,9 @@
+:root {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --text-display-xl: 64px; --text-display: 48px; --text-h1: 36px; --text-h2: 28px; --text-h3: 22px; --text-h4: 18px;
+  --text-lg: 18px; --text-md: 16px; --text-sm: 14px; --text-xs: 12px;
+  --lh-tight: 1.04; --lh-snug: 1.2; --lh-body: 1.55;
+  --tracking-display: -0.035em; --tracking-tight: -0.02em; --tracking-caps: 0.08em;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-heavy: 800;
+}

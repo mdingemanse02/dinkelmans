@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="700x330" name="Formulieren" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../components/dk-loader.js"></script>
+</head><body style="padding:24px;background:var(--bg-page)"><div id="root"></div>
+<script type="text/babel">
+const DK = window.DK;
+const { Input, Select, Checkbox, Radio, Switch } = DK;
+ReactDOM.createRoot(document.getElementById("root")).render(<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}>
+  <div style={{display:"grid",gap:16}}>
+    <Input label="E-mailadres" placeholder="jij@dinkelmans.nl" hint="We sturen je een inloglink."/>
+    <Input icon="magnifying-glass" placeholder="Zoek in je portal"/>
+    <Input label="Webadres" defaultValue="dinkelmans" error="Dit lijkt geen webadres."/>
+  </div>
+  <div style={{display:"grid",gap:14,alignContent:"start"}}>
+    <Select label="Categorie" options={["Thuis","Werk","Geld"]}/>
+    <Checkbox label="Boodschappen doen" defaultChecked/>
+    <Checkbox label="Fiets ophalen"/>
+    <div style={{display:"flex",gap:18}}><Radio name="r" label="Licht" defaultChecked/><Radio name="r" label="Automatisch"/></div>
+    <Switch label="Dagelijks overzicht" description="Elke ochtend om 7:00" defaultChecked/>
+  </div>
+</div>);
+</script></body></html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" viewport="700x360" name="Dialog, toast & tooltip" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../components/dk-loader.js"></script>
+</head><body style="padding:24px;background:var(--bg-page)"><div id="root"></div>
+<script type="text/babel">
+const DK = window.DK;
+const { Dialog, Toast, Tooltip, Button, IconButton, Input } = DK;
+ReactDOM.createRoot(document.getElementById("root")).render(<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}>
+  <div style={{position:"relative",height:310,transform:"translateZ(0)",borderRadius:20,overflow:"hidden"}}>
+    <Dialog open title="Link toevoegen" onClose={()=>{}} actions={<><Button variant="ghost">Annuleer</Button><Button>Opslaan</Button></>}><Input label="Naam" placeholder="Bijv. Bank"/></Dialog>
+  </div>
+  <div style={{display:"grid",gap:12,alignContent:"start"}}>
+    <Toast tone="success" title="Opgeslagen" message="Je link staat erbij." onClose={()=>{}}/>
+    <Toast title="Nieuwe versie" message="Ververs de pagina."/>
+    <Toast tone="danger" title="Niet gelukt" message="Probeer het zo nog eens."/>
+    <div style={{paddingTop:40,display:"flex",gap:12}}><span className="dk-tipwrap"><IconButton icon="bell" label="Meldingen" variant="secondary"/><span className="dk-tip" style={{opacity:1,transform:"translate(-50%,0)"}}>Meldingen</span></span></div>
+  </div>
+</div>);
+</script></body></html>

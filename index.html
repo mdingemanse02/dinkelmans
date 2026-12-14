@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dinkelmans.nl</title>
+  <link rel="stylesheet" href="Dinkelmans.nl%20designsysteem/styles.css">
+  <style>
+    main { max-width: 1120px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 40px; }
+    .hero { position: relative; overflow: hidden; border-radius: var(--radius-xl); background: var(--bg-surface); border: 1px solid var(--border-1); padding: 40px 40px 44px; }
+    .hero .sun { position: absolute; border-radius: 50%; }
+    .hero > div:last-child { position: relative; }
+    .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="dk-wordmark" style="font-size: 28px">dinkelmans<span class="dk-wordmark__tld">.nl</span></span></header>
+
+    <section class="hero">
+      <div class="sun" style="right:-80px; bottom:-220px; width:440px; height:440px; background:var(--orange-100)"></div>
+      <div class="sun" style="right:40px; bottom:-150px; width:260px; height:260px; background:var(--orange-300)"></div>
+      <div class="sun" style="right:120px; bottom:-90px; width:120px; height:120px; background:var(--orange-500)"></div>
+      <div>
+        <h1 class="dk-display">Welkom thuis<span class="dk-dot">.</span></h1>
+        <p class="dk-lead" style="margin-top: 12px">Kies een app om te beginnen.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="dk-h3">Apps</h2>
+      <div class="apps">
+        <a class="dk-tile" href="https://boekhouding.dinkelmans.nl">
+          <span class="dk-tile__icon dk-tone--orange"><i class="ph-duotone ph-calculator"></i></span>
+          <i class="ph-bold ph-arrow-up-right dk-tile__arrow"></i>
+          <span><span class="dk-tile__title" style="display: block">Boekhouding</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

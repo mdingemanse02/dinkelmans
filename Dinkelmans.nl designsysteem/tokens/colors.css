@@ -1,0 +1,38 @@
+:root {
+  /* Dinkel-oranje: het hart van het merk */
+  --orange-50: #FFF5EC; --orange-100: #FFE8D4; --orange-200: #FFCFA6; --orange-300: #FFAF70; --orange-400: #FF8E3C;
+  --orange-500: #F7700F; --orange-600: #D9580A; --orange-700: #B0450B; --orange-800: #85360F; --orange-900: #5A260E;
+  /* Warm inkt: neutrals met een vleugje bruin */
+  --ink-0: #FFFFFF; --ink-50: #FBF8F5; --ink-100: #F5F0EB; --ink-200: #EAE2DB; --ink-300: #D6CBC2; --ink-400: #B3A69C;
+  --ink-500: #8C7F76; --ink-600: #685D55; --ink-700: #4A413B; --ink-800: #2F2925; --ink-900: #1D1815;
+  /* Ondersteunend */
+  --sun-100: #FFF3CC; --sun-300: #FFD866; --sun-500: #FFB800; --sun-700: #7A5500;
+  --sky-100: #E4EEFF; --sky-300: #9DBEF5; --sky-500: #3A78E0; --sky-700: #2353A6;
+  --mint-100: #DCF4E8; --mint-300: #8ED8B4; --mint-500: #1E9E68; --mint-700: #13704A;
+  --red-100: #FDE4E0; --red-300: #F5A396; --red-500: #DA3A28; --red-700: #A3271A;
+
+  /* Semantisch */
+  --bg-page: var(--ink-50);
+  --bg-surface: var(--ink-0);
+  --bg-sunken: var(--ink-100);
+  --bg-brand: var(--orange-500);
+  --bg-brand-soft: var(--orange-50);
+  --bg-inverse: var(--ink-900);
+  --fg-1: var(--ink-900);
+  --fg-2: var(--ink-700);
+  --fg-3: var(--ink-600);
+  --fg-muted: var(--ink-500);
+  --fg-brand: var(--orange-700);
+  --fg-on-brand: #FFFFFF;
+  --fg-inverse: #FFFFFF;
+  --border-1: var(--ink-200);
+  --border-2: var(--ink-300);
+  --border-focus: var(--orange-500);
+  --brand: var(--orange-600);
+  --brand-hover: var(--orange-700);
+  --brand-press: var(--orange-800);
+  --success: var(--mint-500);
+  --warning: var(--sun-500);
+  --danger: var(--red-500);
+  --info: var(--sky-500);
+}

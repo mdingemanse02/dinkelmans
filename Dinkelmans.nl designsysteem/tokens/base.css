@@ -1,0 +1,21 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg-page); color: var(--fg-1); font-family: var(--font-body); font-size: var(--text-md); line-height: var(--lh-body); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: var(--lh-snug); margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--fg-brand); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--orange-800); }
+::selection { background: var(--orange-200); color: var(--ink-900); }
+:focus-visible { outline: 2px solid var(--orange-500); outline-offset: 2px; }
+
+.dk-display-xl { font: var(--weight-heavy) var(--text-display-xl)/var(--lh-tight) var(--font-display); letter-spacing: var(--tracking-display); }
+.dk-display { font: var(--weight-bold) var(--text-display)/var(--lh-tight) var(--font-display); letter-spacing: var(--tracking-display); }
+.dk-h1 { font: var(--weight-bold) var(--text-h1)/var(--lh-snug) var(--font-display); letter-spacing: var(--tracking-tight); }
+.dk-h2 { font: var(--weight-bold) var(--text-h2)/var(--lh-snug) var(--font-display); letter-spacing: var(--tracking-tight); }
+.dk-h3 { font: var(--weight-semibold) var(--text-h3)/var(--lh-snug) var(--font-display); letter-spacing: -0.01em; }
+.dk-h4 { font: var(--weight-semibold) var(--text-h4)/var(--lh-snug) var(--font-body); }
+.dk-lead { font: var(--weight-regular) var(--text-lg)/var(--lh-body) var(--font-body); color: var(--fg-2); }
+.dk-body { font: var(--weight-regular) var(--text-md)/var(--lh-body) var(--font-body); }
+.dk-small { font: var(--weight-regular) var(--text-sm)/1.45 var(--font-body); color: var(--fg-3); }
+.dk-eyebrow { font: var(--weight-bold) var(--text-xs)/1 var(--font-body); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-brand); }
+.dk-dot { color: var(--orange-500); }

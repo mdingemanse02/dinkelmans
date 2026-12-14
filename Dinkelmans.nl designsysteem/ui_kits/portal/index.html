@@ -1,0 +1,42 @@
+<!-- @dsCard group="Portal" viewport="1280x820" name="Persoonlijk portal" subtitle="Inloggen, overzicht, links, notities, instellingen" -->
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><title>dinkelmans.nl</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../components/dk-loader.js"></script>
+<script src="data.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel" src="shell.jsx"></script>
+<script type="text/babel" src="dashboard.jsx"></script>
+<script type="text/babel" src="links.jsx"></script>
+<script type="text/babel" src="notes.jsx"></script>
+<script type="text/babel" src="settings.jsx"></script>
+<script type="text/babel" src="login.jsx"></script>
+<script type="text/babel">
+function App() {
+  const { Toast } = window.DK;
+  const [screen, setScreen] = React.useState(localStorage.getItem("dk-screen") || "home");
+  const [links, setLinks] = React.useState(window.PORTAL_LINKS);
+  const [openAdd, setOpenAdd] = React.useState(false);
+  const [t, setT] = React.useState(null);
+  React.useEffect(() => { localStorage.setItem("dk-screen", screen); }, [screen]);
+  const toast = (x) => { setT(x); clearTimeout(window.__tt); window.__tt = setTimeout(() => setT(null), 3200); };
+  const nav = (id, add) => { setScreen(id); if (add) setOpenAdd(true); };
+  let body;
+  if (screen === "login") return <Login onLogin={() => setScreen("home")} />;
+  if (screen === "home") body = <Dashboard onNav={nav} />;
+  if (screen === "links") body = <Links links={links} setLinks={setLinks} openAdd={openAdd} setOpenAdd={setOpenAdd} toast={toast} />;
+  if (screen === "notes") body = <Notes />;
+  if (screen === "settings") body = <Settings toast={toast} />;
+  return (
+    <>
+      <Shell screen={screen} onNav={nav} onLogout={() => setScreen("login")}>{body}</Shell>
+      {t && <div style={{ position: "fixed", right: 24, bottom: 24, zIndex: 60 }}><Toast {...t} onClose={() => setT(null)} /></div>}
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script></body></html>
