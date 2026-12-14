@@ -2,6 +2,11 @@ services:
   portaal:
     build: .
     pull_policy: build # bouwt opnieuw bij elke redeploy, zodat nieuwe commits live komen
-    ports:
-      - "8080:80"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN} # in Portainer zetten bij de stack, niet in git
     restart: unless-stopped
