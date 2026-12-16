@@ -4,9 +4,22 @@ services:
     pull_policy: build # bouwt opnieuw bij elke redeploy, zodat nieuwe commits live komen
     restart: unless-stopped
 
+  couchdb: # Obsidian LiveSync, via tunnel op obsidian.dinkelmans.nl -> http://couchdb:5984
+    build: ./obsidian
+    pull_policy: build
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=${COUCHDB_PASSWORD:-admin} # TODO: sterk wachtwoord zetten in Portainer
+    volumes:
+      - couchdb-data:/opt/couchdb/data
+    restart: unless-stopped
+
   cloudflared:
     image: cloudflare/cloudflared:latest
     command: tunnel --no-autoupdate run
     environment:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN} # in Portainer zetten bij de stack, niet in git
     restart: unless-stopped
+
+volumes:
+  couchdb-data:
